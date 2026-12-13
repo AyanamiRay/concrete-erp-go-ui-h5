@@ -1,0 +1,246 @@
+/* 智慧商砼小程序 & H5 统一浅色工业风设计基线（全平台原生 rpx/px 兼容） */
+page,
+body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.45;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  background: #f1f5f9;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1px solid #e2e8f0;
+  padding: 22rpx 24rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 2rpx 8rpx rgba(15, 23, 42, 0.03);
+}
+
+.card-active {
+  border-color: #3b82f6;
+  background: #f8fbff;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.row-center {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.shrink-0 {
+  flex-shrink: 0;
+}
+
+/* 通用小标 / 徽章 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.tag-primary {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.tag-solid-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.tag-success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.tag-warning {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.tag-danger {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.tag-info {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+/* 移动端大触控主/次按钮（高度 ≥ 68rpx / 44px 规范） */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+  padding: 0 28rpx;
+  border-radius: 14rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  line-height: 1;
+}
+
+.btn-primary:active {
+  background: #1d4ed8;
+}
+
+.btn-primary-disabled {
+  background: #cbd5e1 !important;
+  color: #f8fafc !important;
+}
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn-sm-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-sm-primary:active {
+  background: #1d4ed8;
+}
+
+.btn-sm-success {
+  background: #059669;
+  color: #ffffff;
+}
+
+.btn-sm-outline {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-sm-disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+}
+
+/* 底部弹层（Bottom Sheet，兼容小程序原生层级） */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet-panel {
+  background: #ffffff;
+  border-radius: 28rpx 28rpx 0 0;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+  overflow: hidden;
+}
+
+.sheet-header {
+  padding: 26rpx 28rpx 18rpx;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sheet-close {
+  font-size: 26rpx;
+  color: #64748b;
+  padding: 8rpx 16rpx;
+}
+
+.sheet-body {
+  padding: 22rpx 28rpx;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sheet-footer {
+  padding: 18rpx 28rpx 24rpx;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.empty-box {
+  padding: 90rpx 32rpx;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 26rpx;
+}

@@ -1,0 +1,31 @@
+{
+  "name": "智慧商砼移动调度",
+  "appid": "__UNI__CONCRETE_ERP_H5",
+  "description": "混凝土搅拌站 ERP 移动端与微信小程序（调度看板 / 工地报料签收 / 司机电子小票）",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "lazyCodeLoading": "requiredComponents"
+  },
+  "h5": {
+    "title": "智慧商砼移动调度",
+    "router": {
+      "mode": "hash"
+    },
+    "optimization": {
+      "treeShaking": {
+        "enable": true
+      }
+    }
+  },
+  "vueVersion": "3"
+}

@@ -1,0 +1,77 @@
+{
+  "pages": [
+    {
+      "path": "pages/dispatch/index",
+      "style": {
+        "navigationBarTitleText": "调度看板",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundColor": "#f1f5f9"
+      }
+    },
+    {
+      "path": "pages/site/index",
+      "style": {
+        "navigationBarTitleText": "工地端",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundColor": "#f1f5f9"
+      }
+    },
+    {
+      "path": "pages/driver/index",
+      "style": {
+        "navigationBarTitleText": "司机端",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "backgroundColor": "#f1f5f9"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom",
+        "backgroundColor": "#f1f5f9"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom",
+        "backgroundColor": "#f8fafc"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智慧商砼移动调度",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f1f5f9"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/dispatch/index",
+        "text": "调度看板"
+      },
+      {
+        "pagePath": "pages/site/index",
+        "text": "工地端"
+      },
+      {
+        "pagePath": "pages/driver/index",
+        "text": "司机端"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  }
+}
