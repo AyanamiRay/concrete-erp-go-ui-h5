@@ -3,12 +3,7 @@ import { onLaunch, onShow } from '@dcloudio/uni-app';
 import { getToken } from '@/utils/auth';
 
 onLaunch(() => {
-  // 小程序/H5 首次启动检查登录态
-  if (!getToken()) {
-    setTimeout(() => {
-      uni.reLaunch({ url: '/pages/login/index' });
-    }, 50);
-  }
+  // 登录态检查交由 pages/home/index 的 onShow 统一拦截，避免启动竞态触发路由 Promise 告警
 });
 
 onShow(() => {

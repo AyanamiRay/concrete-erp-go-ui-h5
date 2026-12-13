@@ -240,7 +240,10 @@ function moduleLabel(code?: string) {
   const map: Record<string, string> = {
     WAREHOUSE_IN: '原材入库',
     PROD_RECIPE: '生产配比',
+    STD_RECIPE: '标准配比',
     PROJECT_PRICE: '合同调价',
+    PROJECT_CHANGE: '项目变更',
+    PURCHASE_CONTRACT: '采购合同',
     ORDER_RETURN: '剩退料处置',
     STOCK_CHECK: '库存盘点',
     TASK: '生产任务'

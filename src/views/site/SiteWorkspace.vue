@@ -33,10 +33,10 @@
           </view>
         </view>
 
-        <view v-if="!loading && !inTransitList.length" class="empty-state">
+        <view v-if="!loading && !inTransitList.length" class="m-card empty-state">
           <AppIcon name="clock" :size="36" color="#cbd5e1" />
           <text class="empty-title">暂无在途待签收车辆</text>
-          <text>所有已发车搅拌车均已完成签收</text>
+          <text>所有已发车搅拌车均已完成签收，可切换「报料」提交浇筑计划</text>
         </view>
       </view>
 
