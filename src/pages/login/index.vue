@@ -1,31 +1,47 @@
 <template>
-  <view class="login-page">
-    <view class="hero">
-      <view class="brand-badge">CONCRETE ERP</view>
-      <view class="brand-title">智慧商砼移动调度</view>
-      <view class="brand-sub">微信小程序 & H5 双端 · 调度看板 / 工地签收 / 司机小票</view>
+  <view class="app-shell login-shell">
+    <view class="login-hero">
+      <view class="brand-pill">CONCRETE ERP</view>
+      <view class="login-title">智慧商砼移动工作台</view>
+      <view class="login-sub">调度 · 工地 · 司机 · 质检 · 管理 专属移动终端</view>
     </view>
 
-    <view class="login-card">
-      <view class="field">
-        <text class="lbl">租户编号</text>
-        <input v-model="form.tenantId" class="ipt tabular" placeholder="默认 000000" />
+    <view class="m-card login-box">
+      <view class="m-field">
+        <text class="m-label">租户编号</text>
+        <input v-model="form.tenantId" class="m-input tabular" placeholder="默认 000000" />
       </view>
-      <view class="field">
-        <text class="lbl">账号</text>
-        <input v-model="form.username" class="ipt" placeholder="请输入登录账号" />
+      <view class="m-field">
+        <text class="m-label">登录账号</text>
+        <input v-model="form.username" class="m-input" placeholder="请输入账号" />
       </view>
-      <view class="field">
-        <text class="lbl">密码</text>
-        <input v-model="form.password" password class="ipt" placeholder="请输入密码" @confirm="handleLogin" />
+      <view class="m-field">
+        <text class="m-label">登录密码</text>
+        <input v-model="form.password" password class="m-input" placeholder="请输入密码" @confirm="handleLogin" />
       </view>
 
-      <view class="btn-primary login-btn" :class="{ 'btn-primary-disabled': submitting }" @tap="handleLogin">
+      <!-- 进入角色快捷预选（方便多角色/演示直接进入对应工作台） -->
+      <view class="m-field">
+        <text class="m-label">登录进入工作台</text>
+        <view class="role-pills">
+          <view
+            v-for="r in ROLE_LIST"
+            :key="r.key"
+            class="r-pill"
+            :class="selectedRole === r.key ? 'r-pill-on' : ''"
+            @tap="selectedRole = r.key"
+          >
+            {{ r.shortName }}
+          </view>
+        </view>
+      </view>
+
+      <view class="cta-full" :class="{ 'cta-full-disabled': submitting }" @tap="handleLogin">
         {{ submitting ? '登录中...' : '登 录' }}
       </view>
 
-      <view class="demo-row">
-        <text class="demo-link" @tap="fillDemo">一键填入演示账号 (admin)</text>
+      <view class="demo-bar" @tap="fillDemo">
+        <text class="demo-txt">一键填入演示账号 (admin / admin123)</text>
       </view>
     </view>
   </view>
@@ -35,11 +51,14 @@
 import { reactive, ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import { useStationStore } from '@/stores/station';
+import { ROLE_LIST, type MobileRoleKey, useRoleStore } from '@/stores/role';
 
 const authStore = useAuthStore();
 const stationStore = useStationStore();
+const roleStore = useRoleStore();
 
 const submitting = ref(false);
+const selectedRole = ref<MobileRoleKey>(roleStore.currentRole);
 const form = reactive({
   tenantId: '000000',
   username: '',
@@ -65,8 +84,10 @@ async function handleLogin() {
       username: form.username.trim(),
       password: form.password
     });
+    const allowed = roleStore.resolveFromUser(authStore.roles, authStore.permissions);
+    roleStore.switchRole(allowed.includes(selectedRole.value) ? selectedRole.value : allowed[0]);
     await stationStore.loadScope();
-    uni.switchTab({ url: '/pages/dispatch/index' });
+    uni.reLaunch({ url: '/pages/home/index' });
   } finally {
     submitting.value = false;
   }
@@ -74,74 +95,64 @@ async function handleLogin() {
 </script>
 
 <style scoped lang="scss">
-.login-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, #eff6ff 0%, #f1f5f9 45%, #f1f5f9 100%);
-  padding: calc(110rpx + env(safe-area-inset-top)) 36rpx 60rpx;
+.login-shell {
+  background: linear-gradient(180deg, #eff6ff 0%, #f4f6f9 45%, #f4f6f9 100%);
+  padding: calc(56px + env(safe-area-inset-top)) 18px 32px;
 }
-.hero {
-  margin-bottom: 48rpx;
+.login-hero {
+  margin-bottom: 24px;
 }
-.brand-badge {
+.brand-pill {
   display: inline-block;
-  padding: 6rpx 18rpx;
-  border-radius: 999rpx;
+  padding: 4px 10px;
+  border-radius: 999px;
   background: #2563eb;
   color: #ffffff;
-  font-size: 21rpx;
-  font-weight: 700;
-  letter-spacing: 2rpx;
-}
-.brand-title {
-  margin-top: 20rpx;
-  font-size: 46rpx;
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: 1px;
+}
+.login-title {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 900;
   color: #0f172a;
 }
-.brand-sub {
-  margin-top: 10rpx;
-  font-size: 25rpx;
+.login-sub {
+  margin-top: 6px;
+  font-size: 13px;
   color: #64748b;
 }
-
-.login-card {
-  background: #ffffff;
-  border-radius: 24rpx;
-  border: 1px solid #e2e8f0;
-  padding: 36rpx 32rpx;
-  box-shadow: 0 12rpx 32rpx rgba(15, 23, 42, 0.06);
+.login-box {
+  padding: 18px 16px;
 }
-.field {
-  margin-bottom: 24rpx;
+.role-pills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
 }
-.lbl {
-  display: block;
-  font-size: 24rpx;
+.r-pill {
+  height: 34px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
   font-weight: 600;
-  color: #334155;
-  margin-bottom: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.ipt {
-  height: 84rpx;
-  padding: 0 22rpx;
-  border-radius: 14rpx;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  font-size: 28rpx;
-  color: #0f172a;
+.r-pill-on {
+  background: #0f172a;
+  color: #ffffff;
 }
-.login-btn {
-  width: 100%;
-  height: 88rpx;
-  margin-top: 16rpx;
-  font-size: 30rpx;
-}
-.demo-row {
-  margin-top: 24rpx;
+.demo-bar {
+  margin-top: 14px;
   text-align: center;
+  padding: 6px;
 }
-.demo-link {
-  font-size: 24rpx;
+.demo-txt {
+  font-size: 12px;
   color: #2563eb;
   font-weight: 600;
 }

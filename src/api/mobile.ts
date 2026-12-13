@@ -1,5 +1,12 @@
 import { request } from '@/utils/request';
 
+// 项目与工地选项（工地端一键点选报料，免手打长文本）
+export const optionProjects = (params?: Record<string, any>) =>
+  request<any[]>({ url: '/erp/project/options', method: 'GET', params });
+
+export const optionConstructions = (params?: Record<string, any>) =>
+  request<any[]>({ url: '/erp/construction/options', method: 'GET', params });
+
 // 工地端：报料下单 / 在途追踪 / 电子手写签收
 export const listMobileSiteOrders = (params?: Record<string, any>) =>
   request<{ rows: any[]; total: number }>({ url: '/erp/mobile/site-orders', method: 'GET', params });
